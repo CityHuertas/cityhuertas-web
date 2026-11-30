@@ -119,6 +119,131 @@
   }
 }
 
+/* ---------- El reto y la historia ---------- */
+.nosotros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: var(--ancho);
+  margin: 0 auto;
+  padding-top: clamp(36px, 5vw, 64px);
+}
+
+.nosotros__reto,
+.nosotros__historia {
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: var(--radio);
+}
+
+.nosotros__reto {
+  border: 1px solid var(--borde);
+  background-color: var(--fondo-tarjeta);
+}
+
+.nosotros__historia {
+  color: white;
+  background-color: var(--verde-oscuro);
+}
+
+.nosotros__antetitulo {
+  margin: 0 0 10px;
+  color: var(--morado);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nosotros__historia .nosotros__antetitulo {
+  color: var(--lima);
+}
+
+.nosotros h2 {
+  margin: 0 0 14px;
+  color: var(--verde-oscuro);
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.nosotros__historia h2 {
+  color: white;
+}
+
+.nosotros p {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.nosotros__historia p {
+  color: #dfe9cf;
+}
+
+.nosotros__lista,
+.nosotros__pilares {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nosotros__lista li,
+.nosotros__pilares li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.nosotros__lista li {
+  color: var(--verde-oscuro);
+  background-color: var(--hoja);
+}
+
+.nosotros__lista svg {
+  flex: none;
+  color: var(--verde);
+}
+
+.nosotros__pilares {
+  margin-bottom: 0;
+}
+
+.nosotros__pilares li {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.nosotros__pilares svg {
+  flex: none;
+  color: var(--lima);
+}
+
+.nosotros__cierre {
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .nosotros {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .nosotros__lista,
+  .nosotros__pilares {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Frase de introducción ---------- */
 .inicio-intro {
   width: var(--ancho);

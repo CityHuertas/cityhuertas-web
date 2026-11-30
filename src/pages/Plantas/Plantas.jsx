@@ -6,6 +6,7 @@ import FichaProducto from '../../sections/FichaProducto/FichaProducto'
 import CienciaMizuna from '../../sections/CienciaMizuna/CienciaMizuna'
 import DatoCurioso from '../../sections/DatoCurioso/DatoCurioso'
 import SaberMas from '../../sections/SaberMas/SaberMas'
+import OtrasEspecies from '../../sections/OtrasEspecies/OtrasEspecies'
 import LlamadoRestaurantes from '../../sections/LlamadoRestaurantes/LlamadoRestaurantes'
 import { useContenido } from '../../hooks/useContenido'
 import { enlaceA } from '../../hooks/useRuta'
@@ -43,6 +44,7 @@ function VistaProducto({ producto }) {
       {Extra && <Extra />}
       <SaberMas filas={producto.ciencia} />
       <DatoCurioso texto={producto.datoCurioso} />
+      <OtrasEspecies />
       <LlamadoRestaurantes producto={producto} etapa={producto.etapas[indiceEtapa]} />
     </>
   )

@@ -19,7 +19,10 @@ function Footer() {
           <ul className="footer-canales" aria-label="Escríbenos">
             {canales.map(({ nombre, texto, url }) => (
               <li key={nombre}>
-                <a href={url} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={url}
+                  {...(url.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
+                >
                   {nombre}: {texto}
                 </a>
               </li>
