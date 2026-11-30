@@ -13,7 +13,6 @@ function Footer() {
 
           <p>
             Agroecología urbana para conocer el alimento desde su origen.
-            Proyecto del semillero de investigación CityHuertas.
           </p>
 
           <ul className="footer-canales" aria-label="Escríbenos">
