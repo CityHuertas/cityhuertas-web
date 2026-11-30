@@ -1,125 +1,237 @@
 .procesos {
   width: var(--ancho);
   margin: 0 auto;
-  padding: clamp(28px, 4vw, 48px) 0 clamp(40px, 5vw, 64px);
+  padding: clamp(28px, 4vw, 44px) 0 clamp(40px, 5vw, 64px);
 }
 
-/* Línea de tiempo vertical: un círculo numerado por fase, unidos por una línea. */
-.linea-tiempo {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* ---------- Rueda + detalle ---------- */
+.ciclo {
+  --rueda: min(440px, 100%);
+  display: grid;
+  grid-template-columns: var(--rueda) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
 }
 
-.fase {
+.rueda {
   position: relative;
-  display: grid;
-  grid-template-columns: 56px 1fr;
-  gap: 20px;
-  padding-bottom: 22px;
+  width: 100%;
+  aspect-ratio: 1;
 }
 
-.fase:not(:last-child)::before {
-  content: '';
+/* Aro punteado que une las fases. */
+.rueda__aro {
   position: absolute;
-  top: 56px;
-  bottom: 0;
-  left: 27px;
-  width: 2px;
-  background-color: var(--borde);
-}
-
-.fase__marcador {
-  display: flex;
-  justify-content: center;
-}
-
-.fase__numero {
-  display: grid;
-  width: 56px;
-  height: 56px;
-  place-items: center;
+  inset: 10%;
+  border: 2px dashed var(--borde);
   border-radius: 50%;
-  color: white;
-  background-color: var(--verde-oscuro);
-  font-family: var(--fuente-titulos);
-  font-size: 22px;
-  font-weight: 700;
 }
 
-.fase:last-child .fase__numero {
-  background-color: var(--morado);
-}
-
-.fase__tarjeta {
+.rueda__centro {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: 20px 36px;
-  padding: clamp(22px, 3vw, 32px);
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
-  background-color: var(--fondo-tarjeta);
+  justify-items: center;
+  gap: 4px;
+  width: 42%;
+  text-align: center;
+  transform: translate(-50%, -50%);
 }
 
-.fase__encabezado {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
+.rueda__centro svg {
+  color: var(--verde-claro);
 }
 
-.fase__icono {
-  flex-shrink: 0;
+.rueda__centro strong {
   margin-top: 4px;
-  color: var(--verde);
-}
-
-.fase__tarjeta h2 {
-  margin: 0;
   color: var(--verde-oscuro);
-  font-size: clamp(24px, 2.4vw, 32px);
+  font-family: var(--fuente-titulos);
+  font-size: clamp(17px, 1.8vw, 22px);
   line-height: 1.1;
 }
 
-.fase__resumen {
-  margin: 8px 0 0;
+.rueda__centro span {
   color: var(--texto-suave);
-  font-size: 16px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.rueda__nodo {
+  position: absolute;
+  display: flex;
+  width: 26%;
+  aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0;
+  border: 2px solid var(--borde);
+  border-radius: 50%;
+  color: var(--verde-oscuro);
+  background-color: var(--fondo-tarjeta);
+  font: inherit;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.rueda__nodo svg {
+  color: var(--verde);
+  transition: color 0.25s ease;
+}
+
+.rueda__nodo span {
+  max-width: 88%;
+  font-family: var(--fuente-titulos);
+  font-size: 12px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.rueda__nodo:hover {
+  border-color: var(--verde-claro);
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.rueda__nodo:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 3px;
+}
+
+.rueda__nodo--activa,
+.rueda__nodo--activa:hover {
+  border-color: var(--verde-oscuro);
+  color: white;
+  background-color: var(--verde-oscuro);
+  box-shadow: 0 12px 28px rgba(50, 72, 36, 0.28);
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.rueda__nodo--activa svg {
+  color: var(--lima);
+}
+
+/* Panel con la fase elegida. */
+.ciclo__detalle {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background-color: var(--fondo-tarjeta);
+  animation: aparecer 0.3s ease;
+}
+
+.ciclo__paso {
+  margin: 0;
+  color: var(--morado);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ciclo__detalle h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 6px;
+  color: var(--verde-oscuro);
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.ciclo__detalle h2 svg {
+  flex: none;
+  color: var(--verde);
+}
+
+.ciclo__resumen {
+  margin: 0 0 18px;
+  color: var(--texto-suave);
+  font-size: 18px;
   line-height: 1.5;
 }
 
-.fase__actividades {
+.ciclo__actividades {
   display: grid;
   gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
+  counter-reset: actividad;
 }
 
-.fase__actividades li {
-  position: relative;
-  padding-left: 22px;
+.ciclo__actividades li {
+  display: flex;
+  gap: 12px;
   color: var(--texto);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.5;
+  counter-increment: actividad;
 }
 
-.fase__actividades li::before {
-  content: '';
-  position: absolute;
-  top: 0.6em;
-  left: 0;
-  width: 8px;
-  height: 8px;
+.ciclo__actividades li::before {
+  content: counter(actividad);
+  display: grid;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  place-items: center;
   border-radius: 50%;
-  background-color: var(--verde-claro);
+  color: var(--verde-oscuro);
+  background-color: var(--hoja);
+  font-size: 13px;
+  font-weight: 700;
 }
 
+.ciclo__navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--borde);
+}
+
+.ciclo__navegacion .boton {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ciclo__detalle {
+    animation: none;
+  }
+
+  .rueda__nodo {
+    transition: none;
+  }
+}
+
+/* ---------- Cierre ---------- */
 .procesos__cierre {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px 24px;
-  margin-top: 20px;
+  margin-top: clamp(28px, 4vw, 44px);
   padding: 22px 26px;
   border-radius: var(--radio);
   background-color: var(--hoja);
@@ -132,27 +244,36 @@
   font-weight: 600;
 }
 
+/* ---------- Pantallas medianas y celular ---------- */
 @media (max-width: 900px) {
-  .fase__tarjeta {
+  .ciclo {
+    --rueda: min(400px, 100%);
     grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 20px;
+  }
+
+  .rueda {
+    max-width: var(--rueda);
+  }
+
+  .ciclo__detalle {
+    width: 100%;
   }
 }
 
-@media (max-width: 650px) {
-  .fase {
-    grid-template-columns: 40px 1fr;
-    gap: 12px;
+@media (max-width: 480px) {
+  .rueda__nodo span {
+    font-size: 11px;
   }
 
-  .fase__numero {
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
+  .rueda__nodo svg {
+    width: 20px;
+    height: 20px;
   }
 
-  .fase:not(:last-child)::before {
-    top: 40px;
-    left: 19px;
+  .rueda__centro span {
+    display: none;
   }
 
   .procesos__cierre .boton {
