@@ -149,20 +149,6 @@ function Inicio() {
         </article>
       </section>
 
-      {/* Qué es CityHuertas, en una frase. */}
-      <section className="inicio-intro" aria-label="Sobre CityHuertas">
-        <p className="inicio-intro__frase">
-          La agroecología es una manera de producir, distribuir y consumir
-          alimentos cuidando la naturaleza, las personas y el territorio.
-        </p>
-
-        <p className="inicio-intro__detalle">
-          En CityHuertas lo contamos con ejemplos reales de fincas como Finca
-          Micaela: sus prácticas, sus cultivos y lo que pasa con cada planta
-          desde que brota hasta que llega a la mesa.
-        </p>
-      </section>
-
       {/* Las secciones del sitio como tarjetas de color. */}
       <section className="explora" aria-labelledby="titulo-explora">
         <h2 id="titulo-explora">Explora CityHuertas</h2>
