@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Camera, CircleCheck, Mail, MessageCircle } from 'lucide-react'
 
-import { instagram, whatsapp } from '../../data/canales'
+import { correo, instagram, whatsapp } from '../../data/canales'
 import { useContenido } from '../../hooks/useContenido'
 import { enlaceA } from '../../hooks/useRuta'
 import { enviarContacto, modoPruebaContacto } from '../../servicios/contacto'
@@ -268,7 +268,7 @@ function Formulario({ productos }) {
           comunicarnos contigo sobre los productos y actividades de
           CityHuertas. No los publicamos ni los compartimos con terceros.
           Puedes pedir en cualquier momento que los actualicemos o los
-          borremos escribiéndonos por WhatsApp o Instagram.
+          borremos escribiéndonos por WhatsApp, correo o Instagram.
         </p>
       </details>
 
@@ -326,6 +326,15 @@ function Contacto() {
               <span>
                 <strong>{whatsapp.nombre}</strong>
                 {whatsapp.texto}
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href={correo.url}>
+              <Mail size={22} aria-hidden="true" />
+              <span>
+                <strong>{correo.nombre}</strong>
+                {correo.texto}
               </span>
             </a>
           </li>
