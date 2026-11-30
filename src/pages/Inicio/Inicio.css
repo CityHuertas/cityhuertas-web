@@ -244,39 +244,11 @@
   }
 }
 
-/* ---------- Frase de introducción ---------- */
-.inicio-intro {
-  width: var(--ancho);
-  margin: 0 auto;
-  padding: clamp(36px, 5vw, 64px) 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: clamp(24px, 5vw, 80px);
-  align-items: end;
-}
-
-.inicio-intro__frase {
-  margin: 0;
-  color: var(--verde-oscuro);
-  font-family: var(--fuente-titulos);
-  font-size: clamp(26px, 3.2vw, 44px);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-.inicio-intro__detalle {
-  margin: 0;
-  color: var(--texto-suave);
-  font-size: 18px;
-  line-height: 1.6;
-}
-
 /* ---------- Tarjetas de color ---------- */
 .explora {
   width: var(--ancho);
   margin: 0 auto;
-  padding-bottom: clamp(40px, 5vw, 64px);
+  padding: clamp(36px, 5vw, 64px) 0 clamp(40px, 5vw, 64px);
 }
 
 .explora h2,
@@ -449,7 +421,6 @@
 
 /* ---------- Pantallas pequeñas ---------- */
 @media (max-width: 900px) {
-  .inicio-intro,
   .explora__tarjetas,
   .publicos__paneles {
     grid-template-columns: 1fr;
